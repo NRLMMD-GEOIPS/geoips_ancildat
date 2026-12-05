@@ -13,6 +13,9 @@ from geoips_ancildat.plugins.classes.readers.elevation import ElevationReaderPlu
 from geoips_ancildat.plugins.classes.readers.land_sea_mask import (
     LandSeaMaskReaderPlugin,
 )
+from geoips_ancildat.plugins.classes.readers.surface_emissivity import (
+    SurfaceEmissivityReaderPlugin,
+)
 from geoips_ancildat.plugins.classes.readers.surface_temperature import (
     SurfaceTemperatureReaderPlugin,
 )
@@ -25,6 +28,7 @@ from geoips_ancildat.plugins.classes.readers.surface_temperature import (
         LandSeaMaskReaderPlugin,
         ElevationReaderPlugin,
         SurfaceTemperatureReaderPlugin,
+        SurfaceEmissivityReaderPlugin,
     ],
     ids=lambda reader_class: reader_class.variable_name,
 )

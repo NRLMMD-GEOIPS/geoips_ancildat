@@ -16,8 +16,8 @@ import xarray as xr
 
 from geoips_ancildat.plugins.classes.readers.surface_temperature import (
     SurfaceTemperatureReaderPlugin,
-    to_utc_datetime,
 )
+from geoips_ancildat.plugins.classes.readers.utils.datetimes import to_utc_datetime
 
 FILE_SUFFIX = "_ts_MERRA.tdf_540_samples_361_lines.bin"
 
