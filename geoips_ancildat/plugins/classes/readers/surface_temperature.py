@@ -4,37 +4,16 @@
 """Reader for the MERRA surface temperature ancillary data files."""
 
 import logging
-from datetime import datetime, timezone
 
 import numpy as np
 
+from geoips_ancildat.plugins.classes.readers.utils.datetimes import to_utc_datetime
 from geoips_ancildat.plugins.classes.readers.utils.flat_binary import (
     FlatBinaryReaderPlugin,
 )
 from geoips_ancildat.plugins.classes.readers.utils.indexing import fortran_grid_step
 
 LOG = logging.getLogger(__name__)
-
-
-def to_utc_datetime(value):
-    """Return a time as a UTC datetime with no time zone attached.
-
-    Parameters
-    ----------
-    value : datetime.datetime or str
-        Time as a datetime, or as an ISO string such as
-        `"2021-07-15T13:45:00Z"`. A time with no time zone is taken as UTC.
-
-    Returns
-    -------
-    datetime.datetime
-        The same time in UTC, with no time zone attached.
-    """
-    if isinstance(value, str):
-        value = datetime.fromisoformat(value)
-    if value.tzinfo is not None:
-        value = value.astimezone(timezone.utc).replace(tzinfo=None)
-    return value
 
 
 class SurfaceTemperatureReaderPlugin(FlatBinaryReaderPlugin):

@@ -10,8 +10,7 @@ import pytest
 import xarray as xr
 
 # Outputs of the Fortran ancildat library, one `<dataset>__<case>.npz` file per
-# case (arrays `lats`, `lons`, `output` and `code`). `manifest.json` lists how
-# each case was made.
+# case (arrays `lats`, `lons`, `output` and `code`).
 FORTRAN_COMPARISON_DIR = Path(__file__).parent / "data" / "fortran_comparison"
 
 # Positions in the 4 x 8 edges grid, counted along each row from 0. Position 16

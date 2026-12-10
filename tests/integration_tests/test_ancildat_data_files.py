@@ -18,11 +18,19 @@ from geoips_ancildat.plugins.classes.readers.elevation import ElevationReaderPlu
 from geoips_ancildat.plugins.classes.readers.land_sea_mask import (
     LandSeaMaskReaderPlugin,
 )
+from geoips_ancildat.plugins.classes.readers.surface_emissivity import (
+    CHANNEL_CODES,
+    SurfaceEmissivityReaderPlugin,
+)
 from geoips_ancildat.plugins.classes.readers.surface_temperature import (
     SurfaceTemperatureReaderPlugin,
 )
 
 pytestmark = [pytest.mark.integration, pytest.mark.full]
+
+# The emissivity tables keep these channel codes to match the Fortran, but the
+# data has no files for them.
+KNOWN_MISSING_EMISSIVITY_CODES = {"006", "016", "062", "134"}
 
 
 @pytest.mark.parametrize(
@@ -59,6 +67,30 @@ def test_surface_temperature_files_are_installed(require_file):
     # Check every file first, so a failure lists all the bad ones at once.
     bad_files = [
         path.name
+        for path in paths
+        if not path.is_file() or path.stat().st_size != expected_size
+    ]
+    assert not bad_files, f"Missing or wrong size: {bad_files}"
+
+
+def test_surface_emissivity_files_are_installed(require_file):
+    """There is a file of the expected size for every sensor, channel and month."""
+    reader = SurfaceEmissivityReaderPlugin()
+    paths = [
+        reader.get_filename(
+            relative_path=reader.get_relative_path(sensor, channel, month)
+        )
+        for sensor, channel_codes in CHANNEL_CODES.items()
+        for channel, code in channel_codes.items()
+        if code not in KNOWN_MISSING_EMISSIVITY_CODES
+        for month in range(1, 13)
+    ]
+    require_file(paths[0], "emissivity data files")
+
+    expected_size = reader.num_lines * reader.num_samples * 4
+    # Check every file first, so a failure lists all the bad ones at once.
+    bad_files = [
+        str(path)
         for path in paths
         if not path.is_file() or path.stat().st_size != expected_size
     ]

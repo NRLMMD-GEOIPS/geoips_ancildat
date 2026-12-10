@@ -41,6 +41,19 @@
         "nesdisstar",
         "nrlmry",
         "nrlmmd",
+        // geoips_ancildat datasets, file names and Fortran terms
+        "Ancildats",
+        "emiss",
+        "gcom",
+        "GMTED",
+        "GOESR",
+        "McClelland",
+        "MERRA",
+        "nint",
+        "rint",
+        "Toba",
+        "tofile",
+        "yday",
         // Libraries / Tools
         "Mambaforge",
         "Miniforge",
@@ -557,6 +570,7 @@
         ".pytest_cache/**",
         // Data / Assets (adjust patterns as needed)
         "**/test/**",
+        "tests/integration_tests/data/**",
         // Lock files and logs
         "**/*.lock", // pipenv, poetry, npm, yarn, etc.
         "**/*.log",
