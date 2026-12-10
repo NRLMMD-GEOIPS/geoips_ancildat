@@ -1,0 +1,111 @@
+feature:
+- title: 'Add Python readers for the ancildat datasets'
+  description: |
+    Replace the Fortran ancildat library with five GeoIPS reader plugins
+    written in Python: city_lights, land_sea_mask, elevation,
+    surface_temperature and surface_emissivity. They share one base class
+    that reads only the needed rows of each flat binary data file, and they
+    find the data under GEOIPS_ANCILDAT at run time, so nothing needs to be
+    compiled. The readers can be called directly or used as steps in an
+    Order-Based Procflow workflow.
+
+    Integration tests compare every reader against output saved from the
+    Fortran library, and the results match exactly. One difference is
+    intentional: NaN or infinite latitudes and longitudes now return the -999
+    fill value, where the Fortran read the first row or column of the file.
+    Emissivity sensor names are also matched in any case.
+
+    Also removes the leftover template plugins and tests, and adds a README
+    with install and test steps.
+  files:
+    added:
+    - 'docs/source/releases/latest/initial-setup.yaml'
+    - 'geoips_ancildat/plugins/classes/__init__.py'
+    - 'geoips_ancildat/plugins/classes/readers/__init__.py'
+    - 'geoips_ancildat/plugins/classes/readers/city_lights.py'
+    - 'geoips_ancildat/plugins/classes/readers/elevation.py'
+    - 'geoips_ancildat/plugins/classes/readers/land_sea_mask.py'
+    - 'geoips_ancildat/plugins/classes/readers/surface_emissivity.py'
+    - 'geoips_ancildat/plugins/classes/readers/surface_temperature.py'
+    - 'geoips_ancildat/plugins/classes/readers/utils/__init__.py'
+    - 'geoips_ancildat/plugins/classes/readers/utils/datetimes.py'
+    - 'geoips_ancildat/plugins/classes/readers/utils/flat_binary.py'
+    - 'geoips_ancildat/plugins/classes/readers/utils/indexing.py'
+    - 'tests/integration_tests/conftest.py'
+    - 'tests/integration_tests/data/fortran_comparison/city_lights__edges.npz'
+    - 'tests/integration_tests/data/fortran_comparison/city_lights__fine.npz'
+    - 'tests/integration_tests/data/fortran_comparison/city_lights__southeast_asia.npz'
+    - 'tests/integration_tests/data/fortran_comparison/elevation__edges.npz'
+    - 'tests/integration_tests/data/fortran_comparison/elevation__fine.npz'
+    - 'tests/integration_tests/data/fortran_comparison/elevation__southeast_asia.npz'
+    - 'tests/integration_tests/data/fortran_comparison/land_sea_mask__edges.npz'
+    - 'tests/integration_tests/data/fortran_comparison/land_sea_mask__fine.npz'
+    - 'tests/integration_tests/data/fortran_comparison/land_sea_mask__southeast_asia.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__edges_abi_B13_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__fine_abi_B13_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_AHI_B13_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_abi_B11_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_abi_B13_m01.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_abi_B13_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_abi_B13_m12.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_abi_B15_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_ahi_B11_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_ahi_B13_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_ahi_B15_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_clavrx-abi_B11_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_clavrx-abi_B13_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_clavrx-abi_B15_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_seviri_B07_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_seviri_B09_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_emissivity__southeast_asia_seviri_B10_m07.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_temperature__edges.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_temperature__fine.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_temperature__global_20200101_00.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_temperature__global_20200301_06.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_temperature__global_20210715_13.npz'
+    - 'tests/integration_tests/data/fortran_comparison/surface_temperature__global_20211231_23.npz'
+    - 'tests/integration_tests/test_ancildat_data_files.py'
+    - 'tests/integration_tests/test_fortran_comparison.py'
+    - 'tests/integration_tests/test_workflow.py'
+    - 'tests/unit_tests/plugins/classes/readers/test_reader_registry.py'
+    - 'tests/unit_tests/plugins/classes/readers/test_surface_emissivity.py'
+    - 'tests/unit_tests/plugins/classes/readers/test_surface_temperature.py'
+    - 'tests/unit_tests/plugins/classes/readers/utils/test_flat_binary.py'
+    - 'tests/unit_tests/plugins/classes/readers/utils/test_indexing.py'
+    deleted:
+    - 'docs/source/releases/latest/initial-commit.yaml'
+    - 'my_package/_version.py'
+    - 'my_package/plugins/modules/__init__.py'
+    - 'my_package/plugins/modules/algorithms/__init__.py'
+    - 'my_package/plugins/modules/algorithms/pmw_89test.py'
+    - 'my_package/plugins/yaml/product_defaults/89_PCT_Test.yaml'
+    - 'my_package/plugins/yaml/products/amsr2_fully_specified.yaml'
+    - 'my_package/plugins/yaml/products/amsr2_using_product_defaults.yaml'
+    - 'my_package/plugins/yaml/sectors/integration_tests/geostationary/himawari_sector/template_test_himawari8_eqc_10km_terminator_20200405T0000Z.yaml'
+    - 'tests/integration_tests/test_my_package.py'
+    - 'tests/integration_tests/test_tiny_sectors_my_package.py'
+    - 'tests/integration_tests/tiny_sectors/outputs/template_test_himawari8_eqc_10km_terminator_20200405T0000Z_Test-AHI-B13-Day-Only/20200405.000000.himawari-8.ahi.Test-AHI-B13-Day-Only.template_test_himawari8_eqc_10km_terminator_20200405T0000Z.75p94.jma.10p0.png'
+    - 'tests/outputs/amsr2.global_clean.89-PCT-Fully-Specified/20200518.062048.gcom-w1.amsr2.89-PCT-Fully-Specified.global_200km_longlat.13p56.star.199p8.png'
+    - 'tests/outputs/amsr2.global_clean.89-PCT-Using-Product-Defaults/20200518.062048.gcom-w1.amsr2.89-PCT-Using-Product-Defaults.global_200km_longlat.13p56.star.199p8.png'
+    - 'tests/outputs/amsr2.global_clean.color37/20200518.062048.gcom-w1.amsr2.color37.global_200km_longlat.18p76.star.199p8.png'
+    - 'tests/outputs/amsr2.tc_clean.89-PCT-Fully-Specified/20200518_073601_IO012020_amsr2_gcom-w1_89-PCT-Fully-Specified_140kts_28p31_1p0-clean.png'
+    - 'tests/outputs/amsr2.tc_clean.89-PCT-Product-Defaults/20200518_073601_IO012020_amsr2_gcom-w1_89-PCT-Product-Defaults_140kts_28p31_1p0-clean.png'
+    - 'tests/outputs/amsr2.tc_clean.89-PCT-Using-Product-Defaults/20200518_073601_IO012020_amsr2_gcom-w1_89-PCT-Using-Product-Defaults_140kts_28p31_1p0-clean.png'
+    - 'tests/outputs/amsr2.tc_clean.89pct/20200518_073601_IO012020_amsr2_gcom-w1_89pct_140kts_28p31_1p0-clean.png'
+    - 'tests/scripts/amsr2.global_clean.89-PCT-Using-Product-Defaults.sh'
+    - 'tests/scripts/amsr2.tc_clean.89-PCT-Fully-Specified.sh'
+    moved:
+    - 'docs/source/my_package_api/index.rst -> docs/source/geoips_ancildat_api/index.rst'
+    - 'my_package/__init__.py -> geoips_ancildat/__init__.py'
+    - 'my_package/plugins/__init__.py -> geoips_ancildat/plugins/__init__.py'
+    modified:
+    - '.cspell.json'
+    - 'README.md'
+    - 'pyproject.toml'
+    - 'tests/conftest.py'
+  related-issue:
+    number: null
+    repo_url: ''
+  date:
+    start: 2026-11-16
+    finish: null
